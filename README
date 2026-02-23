@@ -1,0 +1,17 @@
+# dot files
+
+private repositoryで管理していたファイルの一部をpublicへ移動.
+
+
+## 構成
+
+- stow使って各ファイルを配置する.
+- packageごとに直下にディレクトリを作って管理する.
+- windowsでも使うものは手打ちで配置する.
+    - TODO: batファイルの作成
+
+```sh
+# stow例
+$ stow -d . -t ~ PACKAGE
+```
+
