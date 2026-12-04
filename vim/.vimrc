@@ -60,6 +60,7 @@ Plug 'google/yapf', {'for': 'python', 'rtp': 'plugins/vim'}
 Plug 'honza/vim-snippets'
 Plug 'itchyny/lightline.vim'
 Plug 'itchyny/vim-qfedit'
+Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim', Cond(executable('fzf'))
 Plug 'junegunn/vim-easy-align', {'on': ['EasyAlign']}
 Plug 'previm/previm'
@@ -292,6 +293,7 @@ augroup HighlightOverwrite
 augroup END
 
 colorscheme iceberg
+" colorscheme desert
 set background=dark
 " }}}
 " ========== gui =========={{{
@@ -300,7 +302,8 @@ augroup GuiRunning
     if has("gui_running")
         set columns=100
         set lines=42
-        set gfn=cica:h14
+        "set gfn=cica:h14
+        set gfn=Cascadia\ Mono:h10
         " autocmd GUIEnter * set transparency=235
         " autocmd FocusGained * set transparency=235
         " autocmd FocusLost * set transparency=215
