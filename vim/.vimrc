@@ -487,6 +487,11 @@ call gina#custom#mapping#nmap(
 \ 'status', 'dv',
 \ ':call gina#action#call(''compare:below'')<CR>',
 \)
+call gina#custom#mapping#nmap(
+\ 'status', 'C',
+\ ':<C-u>Gina commit<CR>',
+\ {'noremap': 1, 'silent': 1},
+\)
 
 " blame
 let g:gina#command#blame#formatter#format = '(%ti)%au%=%ma%in'
