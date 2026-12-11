@@ -173,7 +173,6 @@ nnoremap [misc]ds :%s/\s*$//g
 "delete LF. to input ^M is <C-v> C<-m>
 nnoremap [misc]dl :%s///g
 "imput emoji. to input ^V + "U1f363"
-
 "tab
 nnoremap [misc]tc :tabclose<CR>
 nnoremap [misc]te :tabedit %<CR>
@@ -221,8 +220,8 @@ set laststatus=2
 set visualbell t_vb=
 set noerrorbells
 set complete+=o
-" set completeopt=menuone,preview
-set completeopt=menu,preview
+set completeopt=menuone,preview,noinsert
+" set completeopt=menu,preview
 set autocomplete
 set wildoptions+=fuzzy
 set wildignore=*.o,*.obj,*.swp,*.zip,*.tar.gz,*.a
@@ -302,11 +301,12 @@ augroup GuiRunning
     if has("gui_running")
         set columns=100
         set lines=42
-        "set gfn=cica:h14
-        set gfn=Cascadia\ Mono:h10
-        " autocmd GUIEnter * set transparency=235
-        " autocmd FocusGained * set transparency=235
-        " autocmd FocusLost * set transparency=215
+        " set gfn=Cascadia\ Mono:h10
+        set gfn=cica:h12
+        " transparency
+        autocmd GUIEnter * :TweakSetAlpha 235
+        autocmd FocusGained * :TweakSetAlpha 235
+        autocmd FocusLost * :TweakSetAlpha 200
     endif
 augroup END
 " }}}
@@ -919,5 +919,18 @@ inoremap <silent><script><expr> <C-E> copilot#Accept("\<CR>")
 
 if !empty($http_proxy)
     let g:copilot_proxy = $http_proxy
+endif
+" }}}
+" ========== plugin - vimtweak =========={{{
+if has("gui_running")
+    command! -nargs=1 TweakSetAlpha call libcallnr("vimtweak64.dll", "SetAlpha", 0+<args>)
+    command! TweakToggleMaximize call ToggleTweakMaximize()
+
+    let g:tweak_maximize = 0
+    function! ToggleTweakMaximize()
+        let g:tweak_maximize = xor(g:tweak_maximize, 0x1)
+        call libcallnr("vimtweak64.dll", "EnableMaximize", g:tweak_maximize)
+    endfunction
+
 endif
 " }}}
